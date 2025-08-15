@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% block title %}Track Orders - ShopSaga{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-truck me-3 text-primary"></i>Track Your Orders
+            </h1>
+            <p class="text-muted lead">Enter your order ID to track the status of your order</p>
+        </div>
+    </div>
+
+    <!-- Track Order Form -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="input-group input-group-lg">
+                            <input type="text" class="form-control" name="order_id" placeholder="Enter your Order ID" required>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-search me-2"></i>Track Order
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Results -->
+    {% if order_items %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-box-seam me-2 text-primary"></i>Order Details
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Order Items -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-3">Order Items</h6>
+                            {% for item in order_items %}
+                            <div class="d-flex align-items-center p-3 border rounded mb-2">
+                                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                <div class="flex-grow-1">
+                                    <h6 class="fw-bold mb-1">{{ item.product.name }}</h6>
+                                    <p class="text-muted mb-0">Quantity: {{ item.quantity }}</p>
+                                </div>
+                                <div class="text-end">
+                                    <span class="fw-bold text-primary">₹{{ item.get_total }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Order Status Timeline -->
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="fw-bold mb-3">Order Status</h6>
+                            {% if update_order %}
+                                <div class="position-relative">
+                                    {% for update in update_order %}
+                                    <div class="d-flex mb-3">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                <i class="bi bi-check text-white"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <h6 class="fw-bold mb-1">{{ update.desc }}</h6>
+                                            <small class="text-muted">{{ update.timestamp|date:"F j, Y, g:i a" }}</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <div class="text-center py-4">
+                                    <i class="bi bi-clock text-muted" style="font-size: 3rem;"></i>
+                                    <h5 class="text-muted mt-3">No updates available</h5>
+                                    <p class="text-muted">Your order is being processed. Check back later for updates.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- How to Track Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-info-circle me-2 text-primary"></i>How to Track Your Order
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-1-circle text-primary fs-1"></i>
+                            </div>
+                            <h6 class="fw-bold">Find Your Order ID</h6>
+                            <p class="text-muted small">Check your order confirmation email or account dashboard for your unique order ID.</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-2-circle text-success fs-1"></i>
+                            </div>
+                            <h6 class="fw-bold">Enter Order ID</h6>
+                            <p class="text-muted small">Enter your order ID in the tracking form above and click "Track Order".</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-4">
+                            <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="bi bi-3-circle text-warning fs-1"></i>
+                            </div>
+                            <h6 class="fw-bold">View Status</h6>
+                            <p class="text-muted small">See real-time updates on your order status, shipping, and delivery information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Status Guide -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-list-check me-2 text-primary"></i>Order Status Guide
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary rounded-circle me-3" style="width: 20px; height: 20px;"></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Order Placed</h6>
+                                    <p class="text-muted small mb-0">Your order has been confirmed and is being processed.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info rounded-circle me-3" style="width: 20px; height: 20px;"></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Processing</h6>
+                                    <p class="text-muted small mb-0">Your order is being prepared for shipping.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning rounded-circle me-3" style="width: 20px; height: 20px;"></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Shipped</h6>
+                                    <p class="text-muted small mb-0">Your order is on its way to you.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success rounded-circle me-3" style="width: 20px; height: 20px;"></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Delivered</h6>
+                                    <p class="text-muted small mb-0">Your order has been successfully delivered.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Need Help Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-question-circle text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="fw-bold mt-3">Need Help?</h5>
+                    <p class="text-muted mb-3">Can't find your order or have questions about tracking?</p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <a href="{% url 'contact' %}" class="btn btn-primary">
+                            <i class="bi bi-envelope me-2"></i>Contact Support
+                        </a>
+                        <a href="{% url 'loggedin_contact' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-chat-dots me-2"></i>Live Chat
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Contact Support - OnlineShop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <h1 class="fw-bold mb-3">
+                <i class="bi bi-headset me-3 text-primary"></i>Contact Support
+            </h1>
+            <p class="text-muted lead">We're here to help! Send us a message and we'll respond as soon as possible.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Contact Form -->
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-chat-dots me-2 text-primary"></i>Send us a Message
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {% if alert %}
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <strong>Message Sent!</strong> Thank you for contacting us. We'll get back to you soon.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label fw-bold">
+                                    <i class="bi bi-person me-2 text-primary"></i>Full Name
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{ user.get_full_name|default:user.username }}" readonly>
+                                <small class="text-muted">Pre-filled from your account</small>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label fw-bold">
+                                    <i class="bi bi-envelope me-2 text-primary"></i>Email Address
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" readonly>
+                                <small class="text-muted">Pre-filled from your account</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-bold">
+                                <i class="bi bi-telephone me-2 text-primary"></i>Phone Number
+                            </label>
+                                {% if user.customer.phone_number %}
+                                    <input type="tel" class="form-control" id="phone" name="phone" value="{{ user.customer.phone_number }}" readonly>
+                                    <small class="text-muted">Pre-filled from your profile</small>
+                                {% else %}
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required>
+                                    <small class="text-muted">Please provide your phone number</small>
+                                {% endif %}
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="desc" class="form-label fw-bold">
+                                <i class="bi bi-chat-text me-2 text-primary"></i>How can we help you?
+                            </label>
+                            <textarea class="form-control" id="desc" name="desc" rows="5" placeholder="Describe your issue or question in detail..." required></textarea>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Information -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-info-circle me-2"></i>Support Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Quick Support -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Quick Support Options</h6>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'tracker' %}" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-truck me-2"></i>Track My Orders
+                            </a>
+                            <a href="{% url 'change_password' %}" class="btn btn-outline-warning btn-sm">
+                                <i class="bi bi-key me-2"></i>Change Password
+                            </a>
+                            <a href="{% url 'cart' %}" class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-cart3 me-2"></i>View Cart
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Methods -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Other Ways to Reach Us</h6>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-telephone text-success me-2"></i>
+                            <small class="text-muted">+1 (555) 123-4567</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="bi bi-envelope text-primary me-2"></i>
+                            <small class="text-muted">support@onlineshop.com</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-clock text-warning me-2"></i>
+                            <small class="text-muted">24/7 Support Available</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Response Time -->
+                    <div class="p-3 bg-light rounded">
+                        <div class="text-center">
+                            <i class="bi bi-clock-history text-primary fs-4 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Response Time</h6>
+                            <small class="text-muted">We typically respond within 2-4 hours during business hours.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Common Issues -->
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-light py-3">
+                    <h6 class="mb-0 fw-bold">
+                        <i class="bi bi-question-circle me-2 text-primary"></i>Common Issues
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <small class="fw-bold">Order Issues</small>
+                        <p class="text-muted small mb-0">Problems with orders, shipping, or delivery</p>
+                    </div>
+                    <div class="mb-2">
+                        <small class="fw-bold">Account Problems</small>
+                        <p class="text-muted small mb-0">Login issues, password reset, account access</p>
+                    </div>
+                    <div class="mb-2">
+                        <small class="fw-bold">Payment Issues</small>
+                        <p class="text-muted small mb-0">Billing problems, refund requests</p>
+                    </div>
+                    <div>
+                        <small class="fw-bold">Technical Support</small>
+                        <p class="text-muted small mb-0">Website problems, mobile app issues</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

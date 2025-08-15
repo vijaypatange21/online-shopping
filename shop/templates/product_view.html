@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - ShopSaga{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'search' %}" class="text-decoration-none">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Product Image -->
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 400px; object-fit: cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/500x400/f3f4f6/6b7280?text=Product+Image" class="card-img-top" alt="{{ product.name }}">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h1 class="fw-bold mb-3">{{ product.name }}</h1>
+                    
+                    <div class="mb-4">
+                        <span class="price-tag fs-3">₹{{ product.price }}</span>
+                    </div>
+                    
+                    <p class="text-muted mb-4">{{ product.description }}</p>
+                    
+                    <!-- Add to Cart Section -->
+                    <div class="mb-4">
+                        {% if user.is_authenticated %}
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary btn-lg update-cart" data-product="{{ product.id }}" data-action="add">
+                                    <i class="bi bi-cart-plus me-2"></i>Add to Cart
+                                </button>
+                            </div>
+                        {% else %}
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'login' %}" class="btn btn-warning btn-lg">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Add to Cart
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Product Features -->
+                    {% if feature %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">
+                            <i class="bi bi-star-fill text-warning me-2"></i>Key Features
+                        </h6>
+                        <ul class="list-unstyled">
+                            {% for f in feature %}
+                            <li class="mb-2">
+                                <i class="bi bi-check-circle text-success me-2"></i>{{ f.feature }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Product Info -->
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-truck text-primary fs-4 mb-2"></i>
+                                <h6 class="fw-bold mb-1">Free Shipping</h6>
+                                <small class="text-muted">On orders over ₹50</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-shield-check text-success fs-4 mb-2"></i>
+                                <h6 class="fw-bold mb-1">Secure Payment</h6>
+                                <small class="text-muted">100% secure</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-arrow-clockwise text-warning fs-4 mb-2"></i>
+                                <h6 class="fw-bold mb-1">Easy Returns</h6>
+                                <small class="text-muted">30 day return</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="bi bi-chat-dots me-2 text-primary"></i>Customer Reviews
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if reviews %}
+                        {% for review in reviews %}
+                        <div class="border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold mb-1">{{ review.customer.name }}</h6>
+                                    <small class="text-muted">{{ review.customer.email }}</small>
+                                </div>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star"></i>
+                                </div>
+                            </div>
+                            <p class="mb-0">{{ review.content }}</p>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-chat-dots text-muted" style="font-size: 3rem;"></i>
+                            <h5 class="text-muted mt-3">No reviews yet</h5>
+                            <p class="text-muted">Be the first to review this product!</p>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Add Review Form -->
+                    {% if user.is_authenticated %}
+                    <div class="mt-4">
+                        <h6 class="fw-bold mb-3">Write a Review</h6>
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <textarea class="form-control" name="content" rows="3" placeholder="Share your thoughts about this product..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send me-2"></i>Submit Review
+                            </button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="text-center mt-4 p-4 bg-light rounded">
+                        <i class="bi bi-lock text-muted mb-2"></i>
+                        <p class="text-muted mb-2">Login to write a review</p>
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm">Login</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    var user = '{{request.user}}';
+    
+    function getCookie(name) {
+        var cookieArr = document.cookie.split(";");
+        for (var i = 0; i < cookieArr.length; i++) {
+            var cookiePair = cookieArr[i].split("=");
+            if (name == cookiePair[0].trim()) {
+                return decodeURIComponent(cookiePair[1]);
+            }
+        }
+        return null;
+    }
+    
+    var cart = JSON.parse(getCookie('cart') || '{}');
+    
+    if (cart == undefined) {
+        cart = {};
+        document.cookie = 'cart=' + JSON.stringify(cart) + ";domain=;path=/";
+    }
+    
+    var updateBtns = document.getElementsByClassName('update-cart');
+    
+    for (var i = 0; i < updateBtns.length; i++) {
+        updateBtns[i].addEventListener('click', function () {
+            var productID = this.dataset.product;
+            var action = this.dataset.action;
+            
+            if (user == 'AnonymousUser') {
+                addCookieItem(productID, action);
+            } else {
+                updateUserOrder(productID, action);
+            }
+        });
+    }
+    
+    function addCookieItem(productID, action) {
+        if (action == 'add') {
+            if (cart[productID] == undefined) {
+                cart[productID] = { 'quantity': 1 };
+            } else {
+                cart[productID]['quantity'] += 1;
+            }
+        }
+        
+        if (action == 'remove') {
+            cart[productID]['quantity'] -= 1;
+            if (cart[productID]['quantity'] <= 0) {
+                delete cart[productID];
+            }
+        }
+        
+        document.cookie = 'cart=' + JSON.stringify(cart) + ";domain=;path=/";
+        location.reload();
+    }
+    
+    function updateUserOrder(productID, action) {
+        var url = '{% url "update_item" %}';
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCookie('csrftoken'),
+            },
+            body: JSON.stringify({ 'productID': productID, 'action': action })
+        })
+        .then((response) => response.json())
+        .then((data) => {
+            location.reload();
+        });
+    }
+</script>
+{% endblock %}
+
+
+

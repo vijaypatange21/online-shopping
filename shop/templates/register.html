@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Register - ShopSaga{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0 fw-bold">
+                        <i class="bi bi-person-plus me-2"></i>Create Account
+                    </h3>
+                                            <p class="mb-0 opacity-75">Join ShopSaga today</p>
+                </div>
+                <div class="card-body p-4">
+                    {% if alert %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Registration Failed!</strong> Passwords do not match. Please try again.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endif %}
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="username" class="form-label fw-bold">
+                                    <i class="bi bi-person me-2 text-primary"></i>Username
+                                </label>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                                <small class="text-muted">Choose a unique username</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="full_name" class="form-label fw-bold">
+                                    <i class="bi bi-person-badge me-2 text-primary"></i>Full Name
+                                </label>
+                                <input type="text" class="form-control" id="full_name" name="full_name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">
+                                <i class="bi bi-envelope me-2 text-primary"></i>Email Address
+                            </label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone_number" class="form-label fw-bold">
+                                <i class="bi bi-telephone me-2 text-primary"></i>Phone Number
+                            </label>
+                            <input type="tel" class="form-control" id="phone_number" name="phone_number" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="password1" class="form-label fw-bold">
+                                    <i class="bi bi-lock me-2 text-primary"></i>Password
+                                </label>
+                                <input type="password" class="form-control" id="password1" name="password1" required>
+                                <small class="text-muted">Minimum 8 characters</small>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="password2" class="form-label fw-bold">
+                                    <i class="bi bi-lock-fill me-2 text-primary"></i>Confirm Password
+                                </label>
+                                <input type="password" class="form-control" id="password2" name="password2" required>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-person-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                        
+                        <div class="text-center">
+                            <p class="text-muted mb-0">
+                                Already have an account? 
+                                <a href="{% url 'login' %}" class="text-success text-decoration-none fw-bold">Sign in here</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Benefits -->
+            <div class="row mt-4 g-3">
+                <div class="col-md-4">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="bi bi-truck text-primary fs-3 mb-2"></i>
+                        <h6 class="fw-bold">Fast Delivery</h6>
+                        <small class="text-muted">Quick shipping to your door</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="bi bi-shield-check text-success fs-3 mb-2"></i>
+                        <h6 class="fw-bold">Secure Shopping</h6>
+                        <small class="text-muted">100% safe transactions</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3 bg-light rounded">
+                        <i class="bi bi-star text-warning fs-3 mb-2"></i>
+                        <h6 class="fw-bold">Exclusive Offers</h6>
+                        <small class="text-muted">Member-only discounts</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
